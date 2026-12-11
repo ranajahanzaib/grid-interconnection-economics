@@ -1,46 +1,47 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions that improve analytical correctness, data provenance, accessibility, reliability, or documentation are welcome. For substantial changes, open an issue first so the scope and data assumptions can be discussed before implementation.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Requirements: Node.js 22, pnpm 10, Python 3.12, and uv.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```sh
+pnpm install --frozen-lockfile
+uv sync --project services/replay-engine --locked --all-groups
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+Start the web application and API in separate terminals:
 
-   ```bash
-   git checkout -b feature-name
-   ```
+```sh
+pnpm dev
+pnpm engine:api
+```
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+## Checks
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+Run the relevant checks before submitting a change:
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+```sh
+pnpm lint
+pnpm build
+uv run --project services/replay-engine --locked pytest
+uv run --project services/replay-engine --locked ruff check services/replay-engine/src services/replay-engine/tests
+uv run --project services/replay-engine --locked pyright
+```
 
-6. **Push Changes**: Push your changes to your fork:
+The GitHub Actions workflow runs the web lint/build and replay-engine test, lint, and type checks.
 
-   ```bash
-   git push origin feature-name
-   ```
+## Contribution guidelines
 
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
+- Keep market observations, modeled values, and scenario assumptions distinct.
+- Do not add fabricated queue, price, generation, or curtailment observations.
+- Include source, license, retrieval details, and schema information for new datasets.
+- Add or update tests when changing analytical behavior or data parsers.
+- Update the README or relevant documentation when setup, inputs, or supported behavior changes.
+- Keep generated data, credentials, local environment files, and build artifacts out of commits.
+- Describe assumptions and limitations in pull requests, especially when a change affects financial results.
 
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
+## Pull requests
 
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Use the provided pull request template. Include a concise description, relevant test results, and any documentation or data provenance changes. Link related issues and note breaking changes.
