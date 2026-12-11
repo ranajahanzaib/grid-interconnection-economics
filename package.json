@@ -1,0 +1,12 @@
+{
+  "name": "gridflex",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev": "pnpm --dir apps/web dev",
+    "build": "pnpm --dir apps/web build",
+    "lint": "pnpm --dir apps/web lint",
+    "engine:api": "cd services/replay-engine && uv run uvicorn gridflex.api:app --app-dir src --reload --host 127.0.0.1 --port 8000",
+    "engine:test": "cd services/replay-engine && uv run pytest"
+  }
+}
