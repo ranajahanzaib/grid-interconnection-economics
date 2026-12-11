@@ -6,28 +6,42 @@ on:
   pull_request:
     branches: [main]
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+jobs:
+  web:
+    name: Web lint and build
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - name: Activate pnpm
+        run: corepack enable && corepack prepare pnpm@10.6.3 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Build
+        run: pnpm build
 
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+  replay-engine:
+    name: Replay engine checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --project services/replay-engine --locked --all-groups
+      - name: Run tests
+        run: uv run --project services/replay-engine --locked pytest
+      - name: Lint
+        run: uv run --project services/replay-engine --locked ruff check services/replay-engine/src services/replay-engine/tests
+      - name: Type check
+        run: uv run --project services/replay-engine --locked pyright
