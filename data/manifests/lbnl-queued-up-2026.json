@@ -1,0 +1,15 @@
+{
+  "dataset": "LBNL Queued Up 2026 — CAISO solar and solar + battery generation requests",
+  "source_url": "https://eta-publications.lbl.gov/sites/default/files/2026-05/lbnl_ix_queue_data_file_thru2025.xlsx",
+  "publication_url": "https://emp.lbl.gov/publications/queued-2026-edition-characteristics",
+  "observation_date": "2025-12-31",
+  "retrieved_at": "2026-12-09",
+  "workbook_sha256": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6",
+  "sheet": "03. Complete Queue Data",
+  "codebook_sheet": "04. Data Codebook",
+  "filter": "region == CAISO AND project_type == Generation AND type_clean in (Solar, Solar+Battery)",
+  "record_count": 1341,
+  "license": "CC BY 4.0",
+  "attribution": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up: 2026 Edition",
+  "ingestion_status": "workbook schema inspected; CAISO solar records extracted; upstream raw workbook not committed"
+}

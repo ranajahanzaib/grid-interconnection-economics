@@ -1,0 +1,22 @@
+{
+  "dataset": "CAISO OASIS PRC_LMP day-ahead integration fixture",
+  "source_url": "https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&startdatetime=20240101T08%3A00-0000&enddatetime=20240102T08%3A00-0000&version=1&market_run_id=DAM&node=LAPLMG1_7_B2",
+  "source": "CAISO OASIS SingleZip",
+  "market": "DAM",
+  "report": "PRC_LMP",
+  "node_id": "LAPLMG1_7_B2",
+  "interval_start_utc": "2024-01-01T08:00:00+00:00",
+  "interval_end_utc": "2024-01-02T08:00:00+00:00",
+  "interval_seconds": 3600,
+  "record_count": 24,
+  "components": [
+    "LMP_PRC",
+    "LMP_ENE_PRC",
+    "LMP_CONG_PRC",
+    "LMP_LOSS_PRC"
+  ],
+  "archive_sha256": "eef1f22465a445c7dabdc060abfab420670bf2189c4521cdc93d7dea0f3ed243",
+  "fixture_path": "services/replay-engine/tests/fixtures/caiso_oasis_dam_20240101.zip",
+  "retrieved_at": "2026-12-09",
+  "usage_note": "Single-node, single-day parser fixture only. This node has not been mapped to a queue project; fixture data is not a project replay input."
+}
